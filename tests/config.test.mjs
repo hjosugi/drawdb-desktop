@@ -43,7 +43,7 @@ describe("shipped JSON config", () => {
     const cargoToml = readFileSync("src-tauri/Cargo.toml", "utf8");
     const cargoLock = readFileSync("src-tauri/Cargo.lock", "utf8");
 
-    expect(version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(version).toMatch(/^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/);
     expect(packageJson.version).toBe(version);
     expect(cargoToml).toContain(`name = "drawdb-desktop"\nversion = "${version}"`);
     expect(cargoToml).toContain('crate-type = ["rlib"]');
