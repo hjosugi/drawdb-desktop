@@ -191,6 +191,7 @@ jobs:
           releaseCommitish: ${{ github.event.repository.default_branch }}
           releaseName: "drawDB Desktop ${{ github.ref_name }}"
           releaseDraft: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
           releaseBody: "Automated cross-platform build. See docs/release-packaging.md and docs/validation-matrix.md."
           uploadUpdaterJson: true
           updaterJsonPreferNsis: true
